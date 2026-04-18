@@ -56,6 +56,24 @@
                 Dashboard Admin
             </a>
 
+            <a href="{{ route('polis.index') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('polis.*') ? $active : $inactive }}">
+                <i class="fas fa-hospital w-4 text-center"></i>
+                Manajemen Poli
+            </a>
+
+            <a href="{{ route('dokter.index') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('dokter.*') ? $active : $inactive }}">
+                Manajemen Dokter
+                <i class="fas fa-user-dokter w-4 text-center"></i>
+            </a>
+
+            <a href="{{ route('obat.index') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('obat.*') ? $active : $inactive }}">
+                Manajemen Obat
+                <i class="fas fa-pills w-4 text-center"></i>
+            </a>
+
         </div>
         @endif
 
@@ -99,6 +117,9 @@
         @endif
 
     </div>
+
+    {{-- ================= MANAJEMEN POLI ================= --}}
+        @if(request()->is('Poli*'))
 
     <div class="space-y-1">
 

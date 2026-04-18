@@ -15,10 +15,10 @@
 
 <body>
 
-    <div class="app-wrapper">
+    <div class="app-wrapper flex min-h-screen bg-slate-100">
 
         {{-- SIDEBAR --}}
-        <div id="appSidebar" class="sidebar-fixed">
+        <div id="appSidebar" class="sidebar-fixed w-64">
             @include('components.partials.sidebar')
         </div>
 
@@ -26,11 +26,11 @@
         <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
         {{-- MAIN --}}
-        <div class="main-content">
+        <div class="main-content flex-1 flex flex-col">
 
             @include('components.partials.header')
 
-            <div class="main-scroll">
+            <div class="main-scroll flex-1 p-6">
 
                 @if(session('success'))
                 <div class="alert alert-success mb-4 rounded-xl shadow-sm">

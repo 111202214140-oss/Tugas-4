@@ -27,7 +27,7 @@ class PoliController extends Controller
         ]);
 
         Poli::create($validated);
-        return redirect->route('polis.index')->with('succes', 'Poli berhasil di tambahkan')->with('type', 'succes');   
+        return redirect()->route('polis.index')->with('success', 'Poli berhasil di tambahkan')->with('type', 'succes');   
         }
     
     public function edit($id)
@@ -45,13 +45,13 @@ class PoliController extends Controller
 
         $poli = Poli::findOrFail($id);
         $poli->update($validated);
-        return redirect()->route('polis.index')->with('succes', 'Polis berhasil di update');
+        return redirect()->route('polis.index')->with('success', 'Polis berhasil di update');
     }
 
     public function destroy(string $id)
     {
         $poli = Poli::findOrFail($id);
-        $poli->delete($poli);
-        return redirect()->route('polis.index')->with('succes', 'Polis Berhasil di hapus');
+        $poli->delete();
+        return redirect()->route('polis.index')->with('success', 'Polis Berhasil di hapus');
     }
 }
