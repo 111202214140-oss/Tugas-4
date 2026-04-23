@@ -51,7 +51,7 @@
         <div class="space-y-1">
 
             <a href="{{ route('admin.dashboard') }}"
-                class="{{ $baseLink }} {{ request()->routeIs('admin.dashboard') ? $active : $inactive }}">
+                class="{{ $baseLink }} {{ request()->routeIs('admin.dashboard.*') ? $active : $inactive }}">
                 <i class="fas fa-gauge-high w-4 text-center"></i>
                 Dashboard Admin
             </a>
@@ -88,9 +88,15 @@
         <div class="space-y-1">
 
             <a href="{{ route('pasien.dashboard') }}"
-                class="{{ $baseLink }} {{ request()->routeIs('pasien.dashboard') ? $active : $inactive }}">
+                class="{{ $baseLink }} {{ request()->routeIs('pasien.dashboard.*') ? $active : $inactive }}">
                 <i class="fas fa-house-medical w-4 text-center"></i>
                 Dashboard Pasien
+            </a>
+
+            <a href="{{ route('pasien.daftar') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('pasien.daftar.*') ? $active : $inactive }}">
+                <i class="fas fa-house-medical w-4 text-center"></i>
+                Pendaftaran Periksa
             </a>
 
 
@@ -108,10 +114,17 @@
         <div class="space-y-1">
 
             <a href="{{ route('dokter.dashboard') }}"
-                class="{{ $baseLink }} {{ request()->routeIs('dokter.dashboard') ? $active : $inactive }}">
+                class="{{ $baseLink }} {{ request()->routeIs('dokter.dashboard.*') ? $active : $inactive }}">
                 <i class="fas fa-stethoscope w-4 text-center"></i>
                 Dashboard Dokter
             </a>
+
+            <a href="{{ route('jadwal-periksa.index') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('jadwal-periksa.*') ? $active : $inactive }}">
+                <i class="fas fa-stethoscope w-4 text-center"></i>
+                JadwalPeriksa 
+            </a>
+
 
         </div>
         @endif
@@ -124,7 +137,7 @@
     <div class="space-y-1">
 
             <a href="{{ route('polis.index') }}"
-                class="{{ $baseLink }} {{ request()->routeIs('dokter.dashboard') ? $active : $inactive }}">
+                class="{{ $baseLink }} {{ request()->routeIs('dokter.dashboard.*') ? $active : $inactive }}">
                 <i class="fas fa-stethoscope w-4 text-center"></i>
                 Manajemen Poli
             </a>
